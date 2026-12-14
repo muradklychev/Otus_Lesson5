@@ -13,13 +13,9 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 
 public final class WebDriverFactory {
     private static final Logger log = LogManager.getLogger(WebDriverFactory.class);
-    private WebDriverFactory() {
-    }
-
     public static WebDriver createNewDriver(String webDriverName) {
         return createNewDriver(webDriverName, null);
     }
-
     public static WebDriver createNewDriver(String webDriverName, Object options) {
         BrowserName browser = BrowserName.fromString(webDriverName);
         log.info("Создаю WebDriver для браузера '{}' (options: {})",

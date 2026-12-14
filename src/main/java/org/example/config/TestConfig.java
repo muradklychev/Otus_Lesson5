@@ -8,8 +8,6 @@ public final class TestConfig {
     private static final String PASSWORD = resolveCredential("password", "TEST_PASSWORD", "TestPassword123");
     private static final String BASE_URL = System.getProperty("base.url", "https://the-internet.herokuapp.com");
     private static final long TIMEOUT_SECONDS = Long.getLong("timeout.seconds", 15);
-    private TestConfig() {
-    }
     public static BrowserName browser() {
         return BrowserName.fromString(BROWSER_RAW);
     }
