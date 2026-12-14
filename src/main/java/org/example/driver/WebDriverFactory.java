@@ -1,6 +1,5 @@
-package test.java.driver;
+package org.example.driver;
 
-import driver.BrowserName;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -16,9 +15,11 @@ public final class WebDriverFactory {
     private static final Logger log = LogManager.getLogger(WebDriverFactory.class);
     private WebDriverFactory() {
     }
+
     public static WebDriver createNewDriver(String webDriverName) {
         return createNewDriver(webDriverName, null);
     }
+
     public static WebDriver createNewDriver(String webDriverName, Object options) {
         BrowserName browser = BrowserName.fromString(webDriverName);
         log.info("Создаю WebDriver для браузера '{}' (options: {})",

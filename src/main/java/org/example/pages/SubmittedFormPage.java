@@ -1,8 +1,8 @@
-package test.java.pages;
+package org.example.pages;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import test.java.config.TestConfig;
+import org.example.config.TestConfig;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -26,15 +26,14 @@ public class SubmittedFormPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(TestConfig.timeoutSeconds()));
         PageFactory.initElements(driver, this);
     }
-
     public String resultTitle() {
         WebElement title = wait.until(d -> driver.findElement(RESULT_TITLE));
         log.info("Заголовок результата: {}", title.getText());
         return title.getText();
     }
-
     public Map<String, String> submittedData() {
         wait.until(d -> driver.findElement(DATA_TABLE).isDisplayed());
+        wait.until(d -> !driver.findElements(TABLE_ROW).isEmpty());
         Map<String, String> data = new HashMap<>();
         for (WebElement row : driver.findElements(TABLE_ROW)) {
             List<WebElement> cells = row.findElements(TABLE_CELL);

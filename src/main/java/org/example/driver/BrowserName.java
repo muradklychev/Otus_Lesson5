@@ -1,8 +1,10 @@
-package driver;
+package org.example.driver;
 
-public enum BrowserName {    CHROME,
+public enum BrowserName {
+    CHROME,
     FIREFOX,
-    EDGE;    public static BrowserName fromString(String name) {
+    EDGE;
+    public static BrowserName fromString(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException(
                     "Имя браузера не задано. Укажите параметр -Dbrowser=chrome|firefox|edge");

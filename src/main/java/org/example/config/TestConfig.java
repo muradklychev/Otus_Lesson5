@@ -1,6 +1,6 @@
-package test.java.config;
+package org.example.config;
 
-import driver.BrowserName;
+import org.example.driver.BrowserName;
 
 public final class TestConfig {
     private static final String BROWSER_RAW = System.getProperty("browser", "chrome");
@@ -10,11 +10,9 @@ public final class TestConfig {
     private static final long TIMEOUT_SECONDS = Long.getLong("timeout.seconds", 15);
     private TestConfig() {
     }
-
     public static BrowserName browser() {
         return BrowserName.fromString(BROWSER_RAW);
     }
-
     public static String username() {
         return USERNAME;
     }
